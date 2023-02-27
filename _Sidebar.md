@@ -5,3 +5,4 @@ Project Overview
 User Guide
 ----------
 * [[Profiler]]
+    * [[Running A Trace]]
