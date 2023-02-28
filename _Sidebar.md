@@ -7,3 +7,4 @@ User Guide
 * [[Profiler]]
     * [[Running A Trace]]
 * [[COM]]
+* [[SOS]]
