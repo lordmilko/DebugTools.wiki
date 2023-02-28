@@ -46,7 +46,5 @@ C:\> Get-ComObject -ProcessId 21356 IVsSolution | Get-ComObjectMethod *project*
 ```
 When using the `Get-ComObject` cmdlet, there are several ways to specify the process that should be queried
 
-* If a single [[Profiler]] or [[SOS]] session is active (in that search order), that process will be targeted.
-* Otherwise, a `-ProcessId` must be specified, indicating the system wide .NET process to be inspected
-
-If a `-ProcessId` is not specified, and there are multiple Profiler Sessions, `Get-ComObject` will not attempt to look for active SOS sessions; rather, an error will simply be thrown.
+* If a `-ProcessId` is specified, that process will be targeted
+* Otherwise, DebugTools will attempt to search for a singular active [[Profiler]] or [[SOS]] session (in that order). In the event multiple active sessions of a given type are found, an error will be thrown and the implicit session search will not continue.
