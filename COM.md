@@ -26,3 +26,27 @@ msenv.dll CSolution::CreateProject       0x1AEA80 0x39AEA80     0x101AEA80
 ...
 ```
 Using this information you can now easily open up IDA Pro, hit `g` and paste in the `OriginalAddress` of the method you want to look at to jump straight to it.
+
+Both the `Get-ComObject` and `Get-ComObjectMethod` cmdlets allow specifying wildcard parameters to filter down the list of results.
+
+`Get-ComObject` can be used to filter either by the name of the interface you're looking for, or the name of the native symbol the interface is implemented in
+
+```powershell
+# Get all COM objects that implement an interface containing "solution"
+Get-ComObject *solution*
+
+# Get all COM objects whose native symbol contains "solution"
+Get-ComObject -SymbolName *solution*
+```
+Similarly, `Get-ComObjectMethod` can also be used to filter for methods matching a specific pattern
+
+```powershell
+# Get all methods on objects that implement the IVsSolution interface containing the word "project"
+C:\> Get-ComObject -ProcessId 21356 IVsSolution | Get-ComObjectMethod *project*
+```
+When using the `Get-ComObject` cmdlet, there are several ways to specify the process that should be queried
+
+* If a single [[Profiler]] or [[SOS]] session is active (in that search order), that process will be targeted.
+* Otherwise, a `-ProcessId` must be specified, indicating the system wide .NET process to be inspected
+
+If a `-ProcessId` is not specified, and there are multiple Profiler Sessions, `Get-ComObject` will not attempt to look for active SOS sessions; rather, an error will simply be thrown.
