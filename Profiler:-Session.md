@@ -104,7 +104,7 @@ $env:COR_PROFILER_PATH_64="C:\DebugTools\x64\Profiler.x64.dll"
 Start-Process powershell
 ```
 
-The settings of the profiler itself can be configured by the following environment variables. All environment variables are optional.
+The settings of the profiler itself can be configured by the following environment variables. While all environment variables are normally optional, when starting a process outside of the control of `Start-DbgProfiler`, it will not be possible to manually turn frame tracing off and on, so `DEBUGTOOLS_TRACESTART` must *always* be specified else no frame events will be generated.
 
 | Variable                     | Value                                    | Description                                |
 | ---------------------------- | ---------------------------------------- | ------------------------------------------ |
