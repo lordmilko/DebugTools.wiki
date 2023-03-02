@@ -78,6 +78,36 @@ C:\> Get-DbgProfilerMethod | group ModuleName | sort count -desc | select -first
 ```
 ## Global Session
 
+The easiest way to start a profiling session is typically to use the `Start-DbgProfiler` cmdlet, which will automatically set a variety of environment variables needed to load and configure the DebugTools Profiler. In the event that you need to profile a process that wasn't or can't be started by `Start-DbgProfiler`, you can set these environment variables yourself (either globally or within a command/PowerShell prompt) and then launch the target process. DebugTools cmdlets that operate on profiler sessions can then be instructed to use the `-Global` profiler session, which targets all processes on the system emitting events to DebugTools ETW Event Provider.
+
+The following table lists the environment variables that are required to load DebugTools into the target process in the first place
+
+| Variable                   | Runtime        | Value                                    | Description                                |
+| -------------------------- | -------------- | ---------------------------------------- | ------------------------------------------ |
+| `COR_ENABLE_PROFILING`     | .NET Framework | `1`                                      | Specifies that a profiler should be loaded |
+| `COR_PROFILER`             | .NET Framework | `{9FA9EA80-BE5D-419E-A667-15A672CBD280}` | Identifies the DebugTools Profiler         |
+| `COR_PROFILER_PATH_32`     | .NET Framework | `C:\DebugTools\x86\Profiler.x86.dll`     | The path to the profiler for x86 processes |
+| `COR_PROFILER_PATH_64`     | .NET Framework | `C:\DebugTools\x64\Profiler.x64.dll`     | The path to the profiler for x64 processes |
+| `CORECLR_ENABLE_PROFILING` | .NET Core      | `1`                                      | Specifies that a profiler should be loaded |
+| `CORECLR_PROFILER`         | .NET Core      | `{9FA9EA80-BE5D-419E-A667-15A672CBD280}` | Identifies the DebugTools Profiler         |
+| `CORECLR_PROFILER_PATH_32` | .NET Core      | `C:\DebugTools\x86\Profiler.x86.dll`     | The path to the profiler for x86 processes |
+| `CORECLR_PROFILER_PATH_64` | .NET Core      | `C:\DebugTools\x64\Profiler.x64.dll`     | The path to the profiler for x64 processes |
+
+At a minimum, 3 environment variables need to be specified: `[COR/CORECLR]_ENABLE_PROFILING`, `[COR/CORECLR]_PROFILER` and `[COR/CORECLR]_PROFILER_PATH_[32/64]`. The variables required vary depending on whether the target process is x86 or x64, and a .NET Framework or .NET Core process. For simplicity, all 8 environment variables can be specified, and then the .NET runtime will figure out which variables are relevant to it on its own.
+
+The settings of the profiler itself can be configured by the following environment variables. All environment variables are optional.
+
+| Variable                     | Value                                    | Description                                |
+| ---------------------------- | ---------------------------------------- | ------------------------------------------ |
+| `DEBUGTOOLS_WAITFORDEBUG`    | `1` | Halts the target process under a debugger is attached |
+| `DEBUGTOOLS_DETAILED`        | `1` | Specifies that method parameters/return values should also be recorded |
+| `DEBUGTOOLS_TRACESTART`      | `1` | Specifies that the profiler should begin recording frames immediately from process startup |
+| `DEBUGTOOLS_TRACEVALUEDEPTH` | Number | The number of levels to traverse classes/structs when recording values. e.g. `1` |
+| `DEBUGTOOLS_TARGET_PROCESS`  | String | The name of the process to limit tracing to. e.g. `devenv.exe`. The profiler will automatically unload if the process name does not match this value |
+| `DEBUGTOOLS_MODULEBLACKLIST` | String | A tab delimited list of modules to blacklist. This list must end in a double tab. e.g. `foo.dll\tbar.dll\t\t` |
+| `DEBUGTOOLS_MODULEWHITELIST` | String | A tab delimited list of modules to whitelist. This list must end in a double tab. e.g. `foo.dll\tbar.dll\t\t` |
+| `DEBUGTOOLS_IGNORE_DEFAULT_BLACKLIST` | `1` | Specifies that the default module blacklist embedded in the profiler should be ignored |
+
 ## Parameters
 
 The following table lists the configuration parameters that are available when invoking the `Start-DbgProfiler` cmdlet
