@@ -102,6 +102,7 @@ The settings of the profiler itself can be configured by the following environme
 | `DEBUGTOOLS_WAITFORDEBUG`    | `1` | Halts the target process under a debugger is attached |
 | `DEBUGTOOLS_DETAILED`        | `1` | Specifies that method parameters/return values should also be recorded |
 | `DEBUGTOOLS_TRACESTART`      | `1` | Specifies that the profiler should begin recording frames immediately from process startup |
+| `DEBUGTOOLS_PARENT_PID`      | Number | The PID of the parent process that launched the target process. The target process will automatically terminate when the specified parent process terminates |
 | `DEBUGTOOLS_TRACEVALUEDEPTH` | Number | The number of levels to traverse classes/structs when recording values. e.g. `1` |
 | `DEBUGTOOLS_TARGET_PROCESS`  | String | The name of the process to limit tracing to. e.g. `devenv.exe`. The profiler will automatically unload if the process name does not match this value |
 | `DEBUGTOOLS_MODULEBLACKLIST` | String | A tab delimited list of modules to blacklist. This list must end in a double tab. e.g. `foo.dll\tbar.dll\t\t` |
