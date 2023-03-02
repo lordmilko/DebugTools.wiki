@@ -1,8 +1,8 @@
 ## Management
 
-When you begin profiling a process using the `Start-DbgProfiler` cmdlet, this creates a *profiler session* within your *profiler controller* PowerShell prompt. Many cmdlets provided by DebugTools require a profiler session to be specified so they know which session to operate on.
+When you begin profiling a process using the `Start-DbgProfiler` cmdlet, this creates a *profiler session* within your *profiler controller* PowerShell prompt. This profiler session, among other things, controls a background thread that records all ETW events that are being transmitted from the profiler inside of the target process. While DebugTools allows you to toggle frame tracing on and off at will, certain events (such as new modules being loaded and new methods being JITted) will always be reported to the profiler controller ETW thread so that these constant values are known when you actually go to start profiling.
 
-For simplicity, DebugTools allows invoking cmdlets that operate on a session without explicitly specifying a session to the cmdlet. When a session is not explicitly specified, DebugTools will attempt to determine an implicit session to use, according to the following heuristic
+Many cmdlets provided by DebugTools require a profiler session to be specified so they know which session to operate on. For simplicity, DebugTools allows invoking cmdlets that operate on a session without explicitly specifying a session to the cmdlet. When a session is not explicitly specified, DebugTools will attempt to determine an implicit session to use, according to the following heuristic
 
 * Is there a session targeting a single live process?
 * Is there a session targeting a single dead process?
@@ -76,6 +76,7 @@ After having launched a profiled process, the following command can be used at a
 ```powershell
 C:\> Get-DbgProfilerMethod | group ModuleName | sort count -desc | select -first 10
 ```
+# Global Session
 
 ## Parameters
 
