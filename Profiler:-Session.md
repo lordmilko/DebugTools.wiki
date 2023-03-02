@@ -95,6 +95,15 @@ The following table lists the environment variables that are required to load De
 
 At a minimum, 3 environment variables need to be specified: `[COR/CORECLR]_ENABLE_PROFILING`, `[COR/CORECLR]_PROFILER` and `[COR/CORECLR]_PROFILER_PATH_[32/64]`. The variables required vary depending on whether the target process is x86 or x64, and a .NET Framework or .NET Core process. For simplicity, all 8 environment variables can be specified, and then the .NET runtime will figure out which variables are relevant to it on its own.
 
+```powershell
+$env:COR_ENABLE_PROFILING="1"
+$env:COR_PROFILER="{9FA9EA80-BE5D-419E-A667-15A672CBD280}"
+$env:COR_PROFILER_PATH_32="C:\DebugTools\x86\Profiler.x86.dll"
+$env:COR_PROFILER_PATH_64="C:\DebugTools\x64\Profiler.x64.dll"
+
+Start-Process powershell
+```
+
 The settings of the profiler itself can be configured by the following environment variables. All environment variables are optional.
 
 | Variable                     | Value                                    | Description                                |
@@ -127,3 +136,13 @@ The following table lists the configuration parameters that are available when i
 | DisablePipe                        | For development purposes only. Instructs DebugTools to not attempt to establish a named pipe connection to the target process. |
 | IncludeUnknownUnmanagedTransitions | Specifies whether unmanaged transition frames belonging to methods we aren't tracing should otherwise be included in the trace output. |
 | Minimized                          | Specifies whether the target process should be started minimized |
+
+## Troubleshooting
+
+When the .NET runtime attempts to load a profiler, an event will be logged under Event Viewer.
+
+To check the status of the DebugTools Profiler in a target process
+
+1. Run `eventvwr.msc`
+2. Navigate to the *Application* event log
+3. Profiler events will be logged under source `.NET Runtime` with Event ID 1022. Events will specify whether the profiler was successfully loaded, whether the profiler rejected the load attempt (because a Target Process was specified), or whether some other type of error occurred.
