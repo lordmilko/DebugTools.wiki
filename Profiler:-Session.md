@@ -119,7 +119,7 @@ $env:DEBUGTOOLS_TRACESTART="1"
 
 Start-Process powershell
 ```
-In order to ensure essential profiling events are captured (including module loads and method JITs) it is recommended to instruct the *profiler controller* to begin watching for global events, *prior* to launching the target process. This can easily be done by running any profiler session cmdlet and specifying the `-Global` parameter
+In order to ensure essential profiling events are captured (including module loads and method JITs) it is recommended to instruct the *profiler controller* to begin watching for global events *prior* to launching the target process. This can easily be done by running any profiler session cmdlet and specifying the `-Global` parameter
 
 ```powershell
 # Start watching for global events prior to launching the target process
