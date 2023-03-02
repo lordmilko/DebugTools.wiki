@@ -8,6 +8,8 @@
     * [[Parameters|Profiler:-Session#parameters]]
     * [[Troubleshooting|Profiler:-Session#troubleshooting]]
 * [[Tracing|Profiler:-Tracing]]
+    * [[Normal|Profiler:-Tracing#normal-trace]]
+    * [[Watch|Profiler:-Tracing#watch-trace]]
 * [[Analysis|Profiler:-Analysis]]
 
 ## Overview
