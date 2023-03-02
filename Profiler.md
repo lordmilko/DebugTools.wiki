@@ -6,6 +6,7 @@
     * [[Blacklist/Whitelist|Profiler:-Session#blacklistwhitelist]]
     * [[Global Session|Profiler:-Session#global-session]]
     * [[Parameters|Profiler:-Session#parameters]]
+    * [[Troubleshooting|Profiler:-Session#troubleshooting]]
 * [[Tracing|Profiler:-Tracing]]
 * [[Analysis|Profiler:-Analysis]]
 
