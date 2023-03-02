@@ -76,7 +76,7 @@ After having launched a profiled process, the following command can be used at a
 ```powershell
 C:\> Get-DbgProfilerMethod | group ModuleName | sort count -desc | select -first 10
 ```
-# Global Session
+## Global Session
 
 ## Parameters
 
