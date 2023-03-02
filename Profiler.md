@@ -1,4 +1,10 @@
-## Getting Started
+### Contents
+* **Overview**
+* [[Session|Profiler:-Session]]
+* [[Tracing|Profiler:-Tracing]]
+* [[Analysis|Profiler:-Analysis]]
+
+## Overview
 
 DebugTools can record all methods invoked in a target process, including their parameters/return values. This is achieved by launching the target process with a collection of environment variables set that cause the .NET runtime to inject DebugTools' custom profiler into the target process that records this information, and transmits it to DebugTools via ETW.
 
