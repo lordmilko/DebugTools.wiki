@@ -95,15 +95,6 @@ The following table lists the environment variables that are required to load De
 
 At a minimum, 3 environment variables need to be specified: `[COR/CORECLR]_ENABLE_PROFILING`, `[COR/CORECLR]_PROFILER` and `[COR/CORECLR]_PROFILER_PATH_[32/64]`. The variables required vary depending on whether the target process is x86 or x64, and a .NET Framework or .NET Core process. For simplicity, all 8 environment variables can be specified, and then the .NET runtime will figure out which variables are relevant to it on its own.
 
-```powershell
-$env:COR_ENABLE_PROFILING="1"
-$env:COR_PROFILER="{9FA9EA80-BE5D-419E-A667-15A672CBD280}"
-$env:COR_PROFILER_PATH_32="C:\DebugTools\x86\Profiler.x86.dll"
-$env:COR_PROFILER_PATH_64="C:\DebugTools\x64\Profiler.x64.dll"
-
-Start-Process powershell
-```
-
 The settings of the profiler itself can be configured by the following environment variables. While all environment variables are normally optional, when starting a process outside of the control of `Start-DbgProfiler`, it will not be possible to manually turn frame tracing off and on, so `DEBUGTOOLS_TRACESTART` must *always* be specified else no frame events will be generated.
 
 | Variable                     | Value                                    | Description                                |
@@ -117,6 +108,25 @@ The settings of the profiler itself can be configured by the following environme
 | `DEBUGTOOLS_MODULEBLACKLIST` | String | A tab delimited list of modules to blacklist. This list must end in a double tab. e.g. `foo.dll\tbar.dll\t\t` |
 | `DEBUGTOOLS_MODULEWHITELIST` | String | A tab delimited list of modules to whitelist. This list must end in a double tab. e.g. `foo.dll\tbar.dll\t\t` |
 | `DEBUGTOOLS_IGNORE_DEFAULT_BLACKLIST` | `1` | Specifies that the default module blacklist embedded in the profiler should be ignored |
+
+The following demonstrates how environment variables can be configured to manually load the DebugTools Profiler into a process that is started from an existing PowerShell prompt
+```powershell
+$env:COR_ENABLE_PROFILING="1"
+$env:COR_PROFILER="{9FA9EA80-BE5D-419E-A667-15A672CBD280}"
+$env:COR_PROFILER_PATH_32="C:\DebugTools\x86\Profiler.x86.dll"
+$env:COR_PROFILER_PATH_64="C:\DebugTools\x64\Profiler.x64.dll"
+$env:DEBUGTOOLS_TRACESTART="1"
+
+Start-Process powershell
+```
+In order to ensure essential profiling events are captured (including module loads and method JITs) it is recommended to instruct the *profiler controller* to begin watching for global events, *prior* to launching the target process. This can easily be done by running any profiler session cmdlet and specifying the `-Global` parameter
+
+```powershell
+# Start watching for global events prior to launching the target process
+C:\> Trace-DbgProfilerStack -Global
+```
+
+Once the global session has been initialized, it will continue to run for the life of the *profiler controller* process. It is recommended to only profile a single global process at a time, and reopen the *profiler controller* process when you wish to profile a different global process.
 
 ## Parameters
 
