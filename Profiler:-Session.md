@@ -78,7 +78,7 @@ C:\> Get-DbgProfilerMethod | group ModuleName | sort count -desc | select -first
 ```
 ## Global Session
 
-The easiest way to start a profiling session is typically to use the `Start-DbgProfiler` cmdlet, which will automatically set a variety of environment variables needed to load and configure the DebugTools Profiler. In the event that you need to profile a process that wasn't or can't be started by `Start-DbgProfiler`, you can set these environment variables yourself (either globally or within a command/PowerShell prompt) and then launch the target process. DebugTools cmdlets that operate on profiler sessions can then be instructed to use the `-Global` profiler session, which targets all processes on the system emitting events to DebugTools ETW Event Provider.
+The easiest way to start a profiling session is typically to use the `Start-DbgProfiler` cmdlet, which will automatically set a variety of environment variables needed to load and configure the DebugTools Profiler. In the event that you need to profile a process that can't be started by `Start-DbgProfiler`, you can set these environment variables yourself (either globally or within a command/PowerShell prompt) and then launch the target process. DebugTools cmdlets that operate on profiler sessions can then be instructed to use the `-Global` profiler session, which targets all processes on the system emitting events to DebugTools ETW Event Provider.
 
 The following table lists the environment variables that are required to load DebugTools into the target process in the first place
 
