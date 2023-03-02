@@ -1,6 +1,11 @@
 ### Contents
 * **Overview**
 * [[Session|Profiler:-Session]]
+    * [[Management|Profiler:-Session#management]]
+    * [[Detailed|Profiler:-Session#detailed]]
+    * [[Blacklist/Whitelist|Profiler:-Session#blacklistwhitelist]]
+    * [[Global Session|Profiler:-Session#global-session]]
+    * [[Parameters|Profiler:-Session#parameters]]
 * [[Tracing|Profiler:-Tracing]]
 * [[Analysis|Profiler:-Analysis]]
 
