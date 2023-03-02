@@ -2,6 +2,8 @@ Once a process containing the DebugTools Profiler has been launched, it will con
 
 Regardless of how the trace is started, to stop collecting frames, press `Ctrl+C` in the *profiler controller* PowerShell prompt.
 
+By default, the DebugTools Profiler will only capture the name of each method frame that is called. In order to capture method parameters and return values, [[detailed profiling|Profiler:-Session#detailed]] must be enabled. Detailed profiling can only be specified prior to process startup. If a process is launched without detailed profiling, it will need to be relaunched with detailed profiling specified.
+
 ## Normal Trace
 
 When `-TraceStart` is specified to `Start-DbgProfiler`, all managed frames will be reported to the *profiler controller* immediately from process startup.
