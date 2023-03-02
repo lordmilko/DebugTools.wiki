@@ -5,6 +5,8 @@ Project Overview
 User Guide
 ----------
 * [[Profiler]]
-    * [[Running A Trace]]
+    * [[Session|Profiler:-Session]]
+    * [[Tracing|Profiler:-Tracing]]
+    * [[Analysis|Profiler:-Analysis]]
 * [[COM]]
 * [[SOS]]
