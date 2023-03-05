@@ -28,7 +28,6 @@ C:\> Get-DbgProfilerMethod
 FunctionID     ModuleName                       TypeName                                           MethodName
 ----------     ----------                       --------                                           ----------
 0x7FFCBEFADF60 System.Management.Automation.dll <GetDefaultAvailableModuleFiles>d__2               <>m__Finally2
-0x7FFCBE492328 System.Management.Automation.dll System.Management.Automation.Security.SystemPolicy GetAppLockerPolicy
 0x7FFCBEE10530 System.Management.Automation.dll System.Management.Automation.PowerShell            CoreInvoke
 ...
 ```
