@@ -89,10 +89,9 @@ A list of all exceptions captured in the last trace can be displayed via the `Ge
 ```powershell
 C:\> Get-DbgProfilerExceptionPS D:\> Get-DbgProfilerException
 
-ThreadId Type                                                  Sequence Status ThrownFrame                        HandledFrame
--------- ----                                                  -------- ------ -----------                        ------------
-3640     System.Management.Automation.CommandNotFoundException 1        Caught CommandDiscovery.LookupCommandInfo CommandDiscovery.TryNormalSearch
-3640     System.IO.FileNotFoundException                       2        Caught ExecutionContext.LoadAssembly      ExecutionContext.LoadAssembly
+ThreadId Type                             Sequence Status ThrownFrame                        HandledFrame
+-------- ----                             -------- ------ -----------                        ------------
+3640     System.IO.FileNotFoundException  1        Caught ExecutionContext.LoadAssembly      ExecutionContext.LoadAssembly
 ...
 ```
 Exceptions output can be limited to those that occurred on a specific `-ThreadId` or those that match a specific `-Type`
