@@ -132,6 +132,19 @@ If any additional parameters are specified, DebugTools will search for all frame
 Show-DbgProfilerStackTrace -Unique *childitem*
 ```
 
+Note that when determining uniqueness, it's possible for the uniqueness engine to get tricked into including duplicates when a parent and child match the same predicate, the parent is called twice, but only calls the child on the second invocation
+
+```powershell
+C:\> Show-DbgProfilerStackTrace -IncludeSequence *movenext* -Unique
+
+30600
+└─System.Diagnostics.Tracing.EventListener.DisposeOnShutdown (1)
+  ├─Enumerator.MoveNext (4)
+  └─Enumerator.MoveNext (36)
+    └─Enumerator.MoveNextRare (37)
+```
+Methods `Enumerator.MoveNext` and `Enumerator.MoveNextRare` are found to match the predicate. The first invocation of each is selected. But since a separate invocation of `Enumerator.MoveNext` calls `Enumerator.MoveNextRare`, we inadvertently list `Enumerator.MoveNext` twice, which is not what we wanted!
+
 ## Exceptions
 
 A list of all exceptions captured in the last trace can be displayed via the `Get-DbgProfilerException` cmdlet
