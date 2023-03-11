@@ -82,6 +82,56 @@ For a full list of parameters supported by all cmdlets, do `Get-Help <cmdlet>` w
 Get-Help Show-DbgProfilerStackTrace
 ```
 
+### Unique
+
+Cmdlets capable of filtering frames (including `Get-DbgProfilerStackFrame`, `Watch-DbgProfilerStack` `Show-DbgProfilerStackTrace`) allow specifying that only `-Unique` frames should be displayed. However, "uniqueness" can mean different things depending on your perspective.
+
+To illustrate this, consider the following stack trace, with sequence numbers listed in brackets after each frame
+
+```powershell
+first (1)
+├─second (2)
+│ └─third (3)
+│   ├─second (4)
+│   │ └─fourth (5)
+│   └─second (6)
+│     └─fourth (7)
+└─second (8)
+```
+In this trace, the method `second` occurs in four different frames
+
+* Twice, being called from `first`
+* Twice, being called from `third` which itself called from a separate invocation of `second`
+
+There are several different strategies that can potentially be used for determining "uniqueness" of a frame
+
+| Strategy                                                   | Pro | Con | Example |
+| ---------------------------------------------------------- | --- | --- | ------- |
+| Include the first occurrence of a method executed globally | Exactly one occurrence of `second` will occur in the trace | Methods such as `fourth` which only occur on a subsequent, or inner invocation, will be lost | first(1)<br>└─second(2) |
+| Analyze the entire hierarchy a frame and all its children for determining uniqueness | | 
+| Only compare frames at the same level under the same parent
+| Make child frames that would have been lost children of the first unique parent we are including | All frames are included in the output | Frames will be listed under a parent frame that isn't actually their parent |
+
+Currently, DebugTools uses Strategy 1, taking the first occurrence of a method executed globally. Depending on how DebugTools' filter cmdlets are invoked, different behavior can be exhibited.
+
+There are two phases of analysis that occur when DebugTools attempts to filter a stack trace
+
+* Frame Analysis
+* Tree Reconstruction
+
+When only the `-Unique` parameter is specified, 
+
+```powershell
+Show-DbgProfilerStackTrace -Unique
+```
+DebugTools skips the entire Frame Analysis stage entirely, and proceeds straight to the Tree Reconstruction Phase, where the first frame encountered that uses each method will be included in the new stack trace that is built.
+
+If any additional parameters are specified, DebugTools will search for all frames that match the specified predicate, and then construct a new tree with all matched frames as leaf nodes.
+
+```powershell
+Show-DbgProfilerStackTrace -Unique *childitem*
+```
+
 ## Exceptions
 
 A list of all exceptions captured in the last trace can be displayed via the `Get-DbgProfilerException` cmdlet
