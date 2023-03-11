@@ -22,7 +22,7 @@ C:\> Trace-DbgProfilerStack
 
 In both of the above cases, you don't have any visibility into the frames that are being recorded until after you stop the collection and start analyzing the returned results. However, it is also possible to watch frames stream in in real time using the `Watch-DbgProfilerStack` cmdlet.
 
-`Watch-DbgProfilerStack` allows specifying all of the same parameters that can be specified to `Find-DbgProfilerStackFrame` and `Show-DbgProfilerStackTrace`. This allows you to filter the frames displayed to just those that match a specific set of criteria.
+`Watch-DbgProfilerStack` allows specifying all of the same parameters that can be specified to `Get-DbgProfilerStackFrame` and `Show-DbgProfilerStackTrace`. This allows you to filter the frames displayed to just those that match a specific set of criteria.
 
 ```powershell
 # Display all frames that are passed the string value "gci"
