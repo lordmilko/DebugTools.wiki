@@ -132,18 +132,23 @@ If any additional parameters are specified, DebugTools will search for all frame
 Show-DbgProfilerStackTrace -Unique *childitem*
 ```
 
-Note that when determining uniqueness, it's possible for the uniqueness engine to get tricked into including duplicates when a parent and child match the same predicate, the parent is called twice, but only calls the child on the second invocation
+Wwhen determining uniqueness, the uniqueness engine will prefer the parents of any matches frames over standalone frames to ensure a given frame is not listed twice. For example, consider the following scenario:
 
 ```powershell
-C:\> Show-DbgProfilerStackTrace -IncludeSequence *movenext* -Unique
-
 30600
 └─System.Diagnostics.Tracing.EventListener.DisposeOnShutdown (1)
   ├─Enumerator.MoveNext (4)
   └─Enumerator.MoveNext (36)
     └─Enumerator.MoveNextRare (37)
 ```
-Methods `Enumerator.MoveNext` and `Enumerator.MoveNextRare` are found to match the predicate. The first invocation of each is selected. But since a separate invocation of `Enumerator.MoveNext` calls `Enumerator.MoveNextRare`, we inadvertently list `Enumerator.MoveNext` twice, which is not what we wanted!
+Methods `Enumerator.MoveNext` and `Enumerator.MoveNextRare` are found to match the predicate. The first invocation of each is selected. But since a separate invocation of `Enumerator.MoveNext` calls `Enumerator.MoveNextRare`, we could inadvertently list `Enumerator.MoveNext` twice, which is not what we want! As such, DebugTools will analyze the parents of `MoveNext (4)` and `MoveNextRare (37), see that `MoveNext (36)` will be included, and use that instead of `MoveNext (4)` giving us the final output of
+
+```powershell
+30600
+└─System.Diagnostics.Tracing.EventListener.DisposeOnShutdown (1)
+  └─Enumerator.MoveNext (36)
+    └─Enumerator.MoveNextRare (37)
+```
 
 ## Exceptions
 
