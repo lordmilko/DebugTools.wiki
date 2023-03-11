@@ -61,11 +61,11 @@ ThreadId ThreadName                Parent Children
 ```
 The data contained returned from this cmdlet can then potentially be cached and then passed to other cmdlets that analyze frames. If no frame is specified to a frame analysis cmdlet, an analysis will automatically be performed starting from the root frame of each thread in the last recorded trace. Due to the amount of memory a trace can potentially consume, if you wish to hold onto the output of a previous trace for potentially comparing two traces, you should keep an eye on your process/system memory, as this data will not be garbage collected as long as you are holding a reference to it.
 
-Frames can be searched for using the `Find-DbgProfilerStackFrame` cmdlet. The `Find-DbgProfilerStackFrame` cmdlet supports specifying a wide array of parameters for narrowing down its search results.
+Frames can be searched for using the `Get-DbgProfilerStackFrame` cmdlet. The `Get-DbgProfilerStackFrame` cmdlet supports specifying a wide array of parameters for narrowing down its search results.
 
 ```powershell
 # List all frames whose fully qualified name includes "childitem"
-C:\> Find-DbgProfilerStackFrame *childitem*
+C:\> Get-DbgProfilerStackFrame *childitem*
 
 Display                                               MethodInfo
 -------                                               ----------
@@ -74,7 +74,7 @@ GetChildItemCommand.get_Include                       Microsoft.PowerShell.Comma
 GetChildItemCommand.get_Exclude                       Microsoft.PowerShell.Commands.GetChildItemCommand.get_Exclude
 ...
 ```
-To get a more visual feel for a stack trace, the `Show-DbgProfilerStackTrace` can be used. `Show-DbgProfilerStackTrace` supports all of the same parameters that `Find-DbgProfilerStackFrame` supports.
+To get a more visual feel for a stack trace, the `Show-DbgProfilerStackTrace` can be used. `Show-DbgProfilerStackTrace` supports all of the same parameters that `Get-DbgProfilerStackFrame` supports.
 
 For a full list of parameters supported by all cmdlets, do `Get-Help <cmdlet>` within PowerShell
 
