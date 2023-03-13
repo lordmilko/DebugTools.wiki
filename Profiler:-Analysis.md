@@ -150,6 +150,19 @@ Methods `Enumerator.MoveNext` and `Enumerator.MoveNextRare` are found to match t
     └─Enumerator.MoveNextRare (37)
 ```
 
+If two unique methods `B` and `C` are each executed from a different invocation of function `A` however, function `A` will be listed twice in the output
+
+```powershell
+# Even though -Unique methods were listed, A is listed twice due to B and C being called from
+# separate invocation of A
+
+1000
+├─A
+│ └─B
+└─A
+  └─C
+```
+
 ## Exceptions
 
 A list of all exceptions captured in the last trace can be displayed via the `Get-DbgProfilerException` cmdlet
