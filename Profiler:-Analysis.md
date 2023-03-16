@@ -100,6 +100,70 @@ For a full list of parameters supported by all cmdlets, do `Get-Help <cmdlet>` w
 Get-Help Show-DbgProfilerStackTrace
 ```
 
+Filter cmdlets provide many parameters which can be used to drill down to just the stacks containing frames you are interested in. Except where noted, all parameters listed allow specifying an array of potential values to match against.
+
+There are three types of parameters that can be specified
+
+* Inclusion parameters indicate whether a given frame should be included/excluded based on its full method name (namespace + type + method name)
+* Value parameters filter for parameters/return values that match a specific value/expression
+* Special parameters perform special functions for certain cmdlets
+
+### Inclusion
+
+Inclusion parameters are treated as a logical `AND`. As such, the following invocation
+
+```powershell
+C:\> Show-DbgProfilerStackTrace *process* -Unmanaged
+```
+shows the stack traces of all unmanaged frames whose full method name contains "process"
+
+| Parameter              | Description |
+| ---------------------- | ----------- |
+| `-Include`                | Include frames whose combined namespace, type and method name match the specified wildcard. Can be positionally specified at index 0 |
+| `-Exclude`                | Exclude frames whose combined namespace, type and method name match the specified wildcard.
+| `-CalledFrom`             | Include frames whose ancestor's combined namespace, type and method name match the specified wildcard. |
+| `-Unmanaged`              | Include frames that were reported to be transitions to or from unmanaged code. This parameter is a switch (`-Unmanaged`) |
+| `-MethodModuleName`       | Include frames whose full module path (i.e. DLL/EXE filename, excluding path) matches the specified wildcard
+| `-MethodTypeName`         | Include frames whose type name (including namespace) matches the specified wildcard. This parameter can be used in lieu of `-Include` to specifically target an expression against the type name
+| `-MethodName`             | Include frames whose method name matches the specified wildcard. This parameter can be used in lieu of `-Include` to specifically target an expression against the method name without looking at the type/namespace |
+| `-ParentMethodModuleName` | Similar to `-MethodModuleName` but includes frames whose parent frame's method's module matches the specified wildcard expression |
+| `-ParentMethodTypeName`   | Similar to `-MethodTypeName` but includes frames whose parent frame's method's type (including namespace) matches the specified wildcard expression |
+| `-ParentMethodName`       | Similar to `-MethodName` but includes frames whose parent frame's method's name matches the specified wildcard expression without looking at the type/namespace |
+
+### Value
+
+Value parameters are treated as a logical `OR`. As soon as DebugTools matches any specified value, the frame will be included. It is not currently possible to filter value parameters using logical `AND`. If you would like to see this feature, please open an [issue](https://github.com/lordmilko/DebugTools/issues)!
+
+| Parameter              | Description |
+| ---------------------- | ----------- |
+| `-VoidValue`              | Includes frames containing a parameter/return value (or object member of said value) of type `void`
+| `-BoolValue`              | Includes frames containing a parameter/return value (or object member of said value) with the specified `bool` value
+| `-CharValue`              | Includes frames containing a parameter/return value (or object member of said value) with the specified `char` value
+| `-SByteValue`             | Includes frames containing a parameter/return value (or object member of said value) with the specified `sbyte` value
+| `-ByteValue`              | Includes frames containing a parameter/return value (or object member of said value) with the specified `byte` value
+| `-Int16Value`             | Includes frames containing a parameter/return value (or object member of said value) with the specified `short` value
+| `-UInt16Value`            | Includes frames containing a parameter/return value (or object member of said value) with the specified `ushort` value
+| `-Int32Value`             | Includes frames containing a parameter/return value (or object member of said value) with the specified `int` value
+| `-UInt32Value`            | Includes frames containing a parameter/return value (or object member of said value) with the specified `uint` value
+| `-Int64Value`             | Includes frames containing a parameter/return value (or object member of said value) with the specified `long` value
+| `-UInt64Value`            | Includes frames containing a parameter/return value (or object member of said value) with the specified `ulong` value
+| `-FloatValue`             | Includes frames containing a parameter/return value (or object member of said value) with the specified `float` value
+| `-DoubleValue`            | Includes frames containing a parameter/return value (or object member of said value) with the specified `double` value
+| `-IntPtrValue`            | Includes frames containing a parameter/return value (or object member of said value) with the specified `IntPtr` value
+| `-UIntPtrValue`           | Includes frames containing a parameter/return value (or object member of said value) with the specified `UIntPtr` value
+| `-StringValue`            | Includes frames containing a parameter/return value (or object member of said value) that matches the specified wildcard expression |
+| `-ClassTypeName`          | Includes frames containing a parameter/return value (or object member of said value) that is a `class` or `struct` whose namespace + type name matches the specified wildcard expression. This parameter matches both classes and structs, and is also aliased as `StructTypeName`. |
+
+### Special
+
+| Parameter              | Description |
+| ---------------------- | ----------- |
+| `-Unique`                 | Limits the output to only include the first frame targeting a given method, as identified by its internal `FunctionID`. This parameter is evaluated after all other filters have executed |
+| `-Sequence`               | Returns the frame with the specified sequence when using the `Get-DbgProfilerStackFrame` cmdlet |
+| `-ExcludeNamespace`       | Omit the namespace on all methods/types emitted via the `Show-DbgProfilerStackTrace` cmdlet |
+| `-IncludeSequence`        | Include the unique method sequence on all methods emitted via the `Show-DbgProfilerStackTrace` cmdlet |
+| `-DisableProgress`        | Disables the progress bar that informs you how to disable tracing when using the `Watch-DbgProfilerStack` cmdlet to prevent it from overlapping the output that is being emitted from the cmdlet |
+
 ### Unique
 
 Cmdlets capable of filtering frames (including `Get-DbgProfilerStackFrame`, `Watch-DbgProfilerStack` `Show-DbgProfilerStackTrace`) allow specifying that only `-Unique` frames should be displayed. However, "uniqueness" can mean different things depending on your perspective.
