@@ -94,13 +94,11 @@ GetChildItemCommand.get_Exclude                       Microsoft.PowerShell.Comma
 ```
 To get a more visual feel for a stack trace, the `Show-DbgProfilerStackTrace` can be used. `Show-DbgProfilerStackTrace` supports all of the same parameters that `Get-DbgProfilerStackFrame` supports.
 
-For a full list of parameters supported by all cmdlets, do `Get-Help <cmdlet>` within PowerShell
+Filter cmdlets provide many parameters which can be used to drill down to just the stacks containing frames you are interested in. Except where noted, all parameters listed allow specifying an array of potential values to match against. All frames supported by a given cmdlet can be shown within PowerShell itself by doing `Get-Help <cmdlet>`
 
 ```powershell
 Get-Help Show-DbgProfilerStackTrace
 ```
-
-Filter cmdlets provide many parameters which can be used to drill down to just the stacks containing frames you are interested in. Except where noted, all parameters listed allow specifying an array of potential values to match against.
 
 There are three types of parameters that can be specified
 
