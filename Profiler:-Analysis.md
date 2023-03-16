@@ -168,7 +168,7 @@ If two unique methods `B` and `C` are each executed from a different invocation 
 A list of all exceptions captured in the last trace can be displayed via the `Get-DbgProfilerException` cmdlet
 
 ```powershell
-C:\> Get-DbgProfilerExceptionPS D:\> Get-DbgProfilerException
+C:\> Get-DbgProfilerException
 
 ThreadId Type                             Sequence Status ThrownFrame                    HandledFrame
 -------- ----                             -------- ------ -----------                    ------------
