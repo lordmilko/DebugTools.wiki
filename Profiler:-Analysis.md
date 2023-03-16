@@ -160,8 +160,6 @@ Value parameters are treated as a logical `OR`. As soon as DebugTools matches an
 | ---------------------- | ----------- |
 | `-Unique`                 | Limits the output to only include the first frame targeting a given method, as identified by its internal `FunctionID`. This parameter is evaluated after all other filters have executed. This parameter is a switch (`-Unique`) |
 
-In addition, the following parameters only apply to the listed cmdlets
-
 #### Get-DbgProfilerStackFrame
 
 | Parameter              | Description |
