@@ -1,3 +1,21 @@
+### Contents
+* [[Overview|Profiler]]
+* [[Session|Profiler:-Session]]
+    * [[Management|Profiler:-Session#management]]
+    * [[Detailed|Profiler:-Session#detailed]]
+    * [[Blacklist/Whitelist|Profiler:-Session#blacklistwhitelist]]
+    * [[Global Session|Profiler:-Session#global-session]]
+    * [[Parameters|Profiler:-Session#parameters]]
+    * [[Troubleshooting|Profiler:-Session#troubleshooting]]
+* [[Tracing|Profiler:-Tracing]]
+    * [[Normal|Profiler:-Tracing#normal-trace]]
+    * [[Watch|Profiler:-Tracing#watch-trace]]
+* **Analysis**
+    * [[Methods|Profiler:-Analysis#methods]]
+    * [[Frames|Profiler:-Analysis#frames]]
+        * [[Unique|Profiler:-Analysis#unique]]
+    * [[Exceptions|Profiler:-Analysis#exceptions]]
+
 DebugTools provides a number of cmdlets to analyze the data collected in a profiler trace. These cmdlets break down into the following categories:
 
 * Methods
