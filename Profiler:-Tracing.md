@@ -1,3 +1,21 @@
+### Contents
+* [[Overview|Profiler]]
+* [[Session|Profiler:-Session]]
+    * [[Management|Profiler:-Session#management]]
+    * [[Detailed|Profiler:-Session#detailed]]
+    * [[Blacklist/Whitelist|Profiler:-Session#blacklistwhitelist]]
+    * [[Global Session|Profiler:-Session#global-session]]
+    * [[Parameters|Profiler:-Session#parameters]]
+    * [[Troubleshooting|Profiler:-Session#troubleshooting]]
+* **Tracing**
+    * [[Normal|Profiler:-Tracing#normal-trace]]
+    * [[Watch|Profiler:-Tracing#watch-trace]]
+* [[Analysis|Profiler:-Analysis]]
+    * [[Methods|Profiler:-Analysis#methods]]
+    * [[Frames|Profiler:-Analysis#frames]]
+        * [[Unique|Profiler:-Analysis#unique]]
+    * [[Exceptions|Profiler:-Analysis#exceptions]]
+
 Once a process containing the DebugTools Profiler has been launched, it will constantly report key events (such as module loads and method JITs) to the *profiler controller*. In order to actually capture frame data however you need to run a trace. There are several ways to start a trace.
 
 Regardless of how the trace is started, to stop collecting frames, press `Ctrl+C` in the *profiler controller* PowerShell prompt.
