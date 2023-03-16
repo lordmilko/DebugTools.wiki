@@ -18,12 +18,12 @@
 
 ## Management
 
-When you begin profiling a process using the `Start-DbgProfiler` cmdlet, this creates a *profiler session* within your *profiler controller* PowerShell prompt. This profiler session, among other things, controls a background thread that records all ETW events that are being transmitted from the profiler inside of the target process. While DebugTools allows you to toggle frame tracing on and off at will, certain events (such as new modules being loaded and new methods being JITted) will always be reported to the profiler controller ETW thread so that these constant values are known when you actually go to start profiling.
+When you begin profiling a process using the `Start-DbgProfiler` cmdlet, this creates a *profiler session* within your *profiler controller* PowerShell prompt. This profiler session, among other things, controls a background thread that records all ETW events that are being transmitted from the profiler inside of the target process. While DebugTools allows you to toggle frame tracing on and off at will, certain events (such as new modules being loaded and new methods being JITted) will always be reported to the profiler controller ETW thread so that these constant values are known when you actually go to start profiling. Multiple processes can be profiled at once from within a single *profiler controller* PowerShell instance.
 
 Many cmdlets provided by DebugTools require a profiler session to be specified so they know which session to operate on. For simplicity, DebugTools allows invoking cmdlets that operate on a session without explicitly specifying a session to the cmdlet. When a session is not explicitly specified, DebugTools will attempt to determine an implicit session to use, according to the following heuristic
 
-* Is there a session targeting a single live process?
-* Is there a session targeting a single dead process?
+* Is there a single session targeting a live process?
+* Is there a single session targeting a dead process?
 * Are there any dead processes? If so use the last one
 * Is there a Global Profiler Session?
 
