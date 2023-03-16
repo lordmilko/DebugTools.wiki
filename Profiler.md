@@ -45,7 +45,8 @@ C:\> Trace-DbgProfilerStack
 and then display the results of the trace
 
 ```powershell
-# Display all unique frames that were executed
+# Display all unique frames that were executed. Many parameters can be specified
+# to this cmdlet to filter the results
 C:\> Show-DbgProfilerStackTrace -Unique -ExcludeNamespace
 ```
 
