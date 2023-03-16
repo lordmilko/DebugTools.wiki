@@ -24,6 +24,13 @@ By default, `Get-DbgProfiler` will only return sessions belonging to live proces
 C:\> Get-DbgProfiler -Global
 ```
 
+To terminate a profiler session, use the `Stop-DbgProfiler` cmdlet
+
+```powershell
+C:\> Stop-DbgProfiler
+```
+Like other profile cmdlets, the `Stop-DbgProfiler` cmdlet will attempt to guess the profiler session it should target if one is not piped in. Upon terminating the profiler session, the target process will also be terminated if it is still running.
+
 ## Detailed
 
 For performance reasons, by default, DebugTools only records frame invocation information. In order to record the parameters/return values that are passed to and from each function, the profiler must be started in *detailed* tracing mode.
@@ -43,7 +50,7 @@ By default, `-ValueDepth` is `1`. Object references representing some form of in
 * If a parameter or field takes a value of type `object`, this indirection is followed to record the actual type of object that has been specified
 * If an Array or SZArray has been specified, the array is always inspected to record the objects inside of it
 
-Note that while theoretically an infinite number of value levels can be traversed, in practice, due to limitations of ETW, only 64KB of data can be recorded for each frame. Attempting to exceed the length of the DebugTools Profiler uses to record ETW events will leave the recorded data in a corrupt state, and the *profiler controller* will ignore all of the parameter or return value data that was recorded for the frame.
+Note that while theoretically an infinite number of value levels can be traversed, in practice, due to limitations of ETW, only 64KB of data can be recorded for each frame. Attempting to exceed the length of the DebugTools Profiler uses to record ETW events will leave the recorded data in a corrupt state, and the *profiler controller* will ignore all of the parameter or return value data that was recorded for the frame. Processes launched by the `Start-DbgProfiler` cmdlet automatically have their lifetimes bound to the *profiler controller* process. If the *profiler controller* process is terminated, the target process will automatically be terminated as well if it is still running.
 
 ## Blacklist/Whitelist
 
