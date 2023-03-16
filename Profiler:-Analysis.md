@@ -134,7 +134,7 @@ Value parameters are treated as a logical `OR`. As soon as DebugTools matches an
 
 | Parameter              | Description |
 | ---------------------- | ----------- |
-| `-VoidValue`              | Includes frames containing a parameter/return value (or object member of said value) of type `void`
+| `-VoidValue`              | Includes frames containing a parameter/return value (or object member of said value) of type `void`. This parameter is a switch (`-VoidValue`)
 | `-BoolValue`              | Includes frames containing a parameter/return value (or object member of said value) with the specified `bool` value
 | `-CharValue`              | Includes frames containing a parameter/return value (or object member of said value) with the specified `char` value
 | `-SByteValue`             | Includes frames containing a parameter/return value (or object member of said value) with the specified `sbyte` value
@@ -154,13 +154,34 @@ Value parameters are treated as a logical `OR`. As soon as DebugTools matches an
 
 ### Special
 
+#### Common
+
 | Parameter              | Description |
 | ---------------------- | ----------- |
-| `-Unique`                 | Limits the output to only include the first frame targeting a given method, as identified by its internal `FunctionID`. This parameter is evaluated after all other filters have executed |
-| `-Sequence`               | Returns the frame with the specified sequence when using the `Get-DbgProfilerStackFrame` cmdlet |
-| `-ExcludeNamespace`       | Omit the namespace on all methods/types emitted via the `Show-DbgProfilerStackTrace` cmdlet |
-| `-IncludeSequence`        | Include the unique method sequence on all methods emitted via the `Show-DbgProfilerStackTrace` cmdlet |
-| `-DisableProgress`        | Disables the progress bar that informs you how to disable tracing when using the `Watch-DbgProfilerStack` cmdlet to prevent it from overlapping the output that is being emitted from the cmdlet |
+| `-Unique`                 | Limits the output to only include the first frame targeting a given method, as identified by its internal `FunctionID`. This parameter is evaluated after all other filters have executed. This parameter is a switch (`-Unique`) |
+
+In addition, the following parameters only apply to the listed cmdlets
+
+#### Get-DbgProfilerStackFrame
+
+| Parameter              | Description |
+| ---------------------- | ----------- |
+| `-Sequence`            | Returns the frame with the specified sequence |
+
+#### Show-DbgProfilerStackTrace
+
+| Parameter              | Description |
+| ---------------------- | ----------- |
+| `-ExcludeNamespace`       | Omit the namespace on all methods/types emitted. This parameter is a switch (`-ExcludeNamespace`) |
+| `-IncludeSequence`        | Include the unique method sequence on all methods emitted. This parameter is a switch. |
+| `-Depth`                  | Specifies how many frames deep the cmdlet should display frames when invoked with no filters. When filters are specified, the entirety of the stack trace will always be shown |
+| `-Unlimited`              | When no filters have been specified, specifies that `-Depth` should be ignored and all frames should displayed. Note that when displaying very very large stack traces, emitting extreme amounts of fancily formatted text to the PowerShell console can cause it to glitch out. This parameter is a switch |
+
+#### Watch-DbgProfilerStack
+
+| Parameter              | Description |
+| ---------------------- | ----------- |
+| `-DisableProgress`     | Disables the progress bar that informs you how to disable tracing (via `Ctrl+C`) to prevent it from overlapping the output that is being emitted from the cmdlet. This parameter is a switch. |
 
 ### Unique
 
