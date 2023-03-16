@@ -1,3 +1,21 @@
+### Contents
+* [[Overview|Profiler]]
+* **Session**
+    * [[Management|Profiler:-Session#management]]
+    * [[Detailed|Profiler:-Session#detailed]]
+    * [[Blacklist/Whitelist|Profiler:-Session#blacklistwhitelist]]
+    * [[Global Session|Profiler:-Session#global-session]]
+    * [[Parameters|Profiler:-Session#parameters]]
+    * [[Troubleshooting|Profiler:-Session#troubleshooting]]
+* [[Tracing|Profiler:-Tracing]]
+    * [[Normal|Profiler:-Tracing#normal-trace]]
+    * [[Watch|Profiler:-Tracing#watch-trace]]
+* [[Analysis|Profiler:-Analysis]]
+    * [[Methods|Profiler:-Analysis#methods]]
+    * [[Frames|Profiler:-Analysis#frames]]
+        * [[Unique|Profiler:-Analysis#unique]]
+    * [[Exceptions|Profiler:-Analysis#exceptions]]
+
 ## Management
 
 When you begin profiling a process using the `Start-DbgProfiler` cmdlet, this creates a *profiler session* within your *profiler controller* PowerShell prompt. This profiler session, among other things, controls a background thread that records all ETW events that are being transmitted from the profiler inside of the target process. While DebugTools allows you to toggle frame tracing on and off at will, certain events (such as new modules being loaded and new methods being JITted) will always be reported to the profiler controller ETW thread so that these constant values are known when you actually go to start profiling.
