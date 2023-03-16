@@ -11,6 +11,10 @@
     * [[Normal|Profiler:-Tracing#normal-trace]]
     * [[Watch|Profiler:-Tracing#watch-trace]]
 * [[Analysis|Profiler:-Analysis]]
+    * [[Methods|Profiler:-Analysis#methods]]
+    * [[Frames|Profiler:-Analysis#frames]]
+        * [[Unique|Profiler:-Analysis#unique]]
+    * [[Exceptions|Profiler:-Analysis#exceptions]]
 
 ## Overview
 
