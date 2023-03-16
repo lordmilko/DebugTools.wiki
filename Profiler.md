@@ -34,6 +34,21 @@ The easiest way to launch a process under the control of the profiler is to use 
 Start-DbgProfiler powershell
 ```
 
+Methods profiled by .NET have hooks embedded in them that call out to a profiler on method entry/exit. These hooks are automatically embedded in methods at the point that they are JITted. Because of this, it is not possible to attach the profiler to a process and capture stack trace information after it has already started. For information on starting processes containing the DebugTools Profiler without the help of the `Start-DbgProfiler` cmdlet, please see [[Global Session|Profiler:-Session#global-session]].
+
+After a process has been launched, the typical workflow will be to capture a trace
+
+```powershell
+# Press Ctrl+C to end tracing
+C:\> Trace-DbgProfilerStack
+```
+and then display the results of the trace
+
+```powershell
+# Display all unique frames that were executed
+C:\> Show-DbgProfilerStackTrace -Unique -ExcludeNamespace
+```
+
 DebugTools provides a number of settings that can be configured to control how the profiler operates. For more information, please see the following articles
 
 * [[Session Management|Profiler:-Session]]
