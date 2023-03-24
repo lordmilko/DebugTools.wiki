@@ -133,6 +133,7 @@ The settings of the profiler itself can be configured by the following environme
 | `DEBUGTOOLS_MODULEBLACKLIST` | String | A tab delimited list of modules to blacklist. This list must end in a double tab. e.g. `foo.dll\tbar.dll\t\t` |
 | `DEBUGTOOLS_MODULEWHITELIST` | String | A tab delimited list of modules to whitelist. This list must end in a double tab. e.g. `foo.dll\tbar.dll\t\t` |
 | `DEBUGTOOLS_IGNORE_DEFAULT_BLACKLIST` | `1` | Specifies that the default module blacklist embedded in the profiler should be ignored |
+| `DEBUGTOOLS_IGNORE_POINTERVALUE` | `1` | Specifies that profiler should not attempt to read unmanaged pointer values |
 
 The following demonstrates how environment variables can be configured to manually load the DebugTools Profiler into a process that is started from an existing PowerShell prompt
 ```powershell
@@ -170,6 +171,7 @@ The following table lists the configuration parameters that are available when i
 | ModuleBlacklist                    | Specifies the module patterns to blacklist, excluding all methods within these modules from profiling. |
 | DisablePipe                        | For development purposes only. Instructs DebugTools to not attempt to establish a named pipe connection to the target process. |
 | IncludeUnknownUnmanagedTransitions | Specifies whether unmanaged transition frames belonging to methods we aren't tracing should otherwise be included in the trace output. |
+| IgnorePointerValue                 | Specifies that profiler should not attempt to read unmanaged pointer values |
 | Minimized                          | Specifies whether the target process should be started minimized |
 
 ## Troubleshooting
