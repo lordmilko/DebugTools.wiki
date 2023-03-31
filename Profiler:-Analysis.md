@@ -303,7 +303,7 @@ Mode                 LastWriteTime         Length Name
 ----                 -------------         ------ ----
 -a----        31/03/2023   1:58 PM       10523613 export.xml
 ```
-Note that files emitted as raw XML can be over 15x the size of the equivalent GZip file
+Note that files emitted as raw XML can be over 15x the size of an equivalent GZip file
 
 To export a specific stack trace within a larger trace that has been collected, the `Get-DbgProfilerStackFrame` cmdlet can be used. By default, `Get-DbgProfilerStackFrame` will emit all frames that match the specified filters. This is in contrast to `Show-DbgProfilerStackTrace` which performs the same filtering but then constructs a virtual tree containing just the frames that will need to be displayed. `Get-DbgProfilerStackFrame` can be used to gain access to these virtual trees via the use of the `-Roots` parameter
 
