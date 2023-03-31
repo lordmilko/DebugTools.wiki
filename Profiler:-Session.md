@@ -163,10 +163,11 @@ The following table lists the configuration parameters that are available when i
 | ---------------------------------- | ----------- |
 | ProcessName                        | Specifies the the process to launch. |
 | Detailed                           | Specifies that detailed tracing should be performed, capturing method parameters and return values. |
-| TraceStart                         | Instructs the profiler to begin recording frames immediately from process startup. |
+| TraceStart                         | Instructs the profiler to begin recording frames immediately from process startup. Cannot specify in conjunction with `-PassThru` |
 | ValueDepth                         | Specifies the number of levels deep that objects should be traced when using Detailed tracing mode. |
 | TargetProcess                      | Specifies that the profiler should only be injected into the specified process. e.g. `devenv.exe`. Allows you to prevent the profiler from being injected into child processes created by the target process (which will inherit the environment variables of the parent process), or doing the opposite, and only attaching to a given child process, not the target process that you actually launch. |
 | Dbg                                | For development purposes only. Indicates that the Visual Studio instance that is debugging DebugTools should attach to the target process as well. If you are not debugging DebugTools in Visual Studio, this parameter should not be used. |
+| WinDbg                             | For development purposes only. Launches the target process under WinDbg. Attempts to automatically detect whether to use WinDbg x86 or x64 |
 | IgnoreDefaultBlacklist             | Instructs the profiler to ignore the default module blacklist. |
 | ModuleWhitelist                    | Specifies the module patterns to *not* blacklist amongst the amongst the module patterns you have specified *to* blacklist. |
 | ModuleBlacklist                    | Specifies the module patterns to blacklist, excluding all methods within these modules from profiling. |
@@ -174,6 +175,7 @@ The following table lists the configuration parameters that are available when i
 | IncludeUnknownUnmanagedTransitions | Specifies whether unmanaged transition frames belonging to methods we aren't tracing should otherwise be included in the trace output. |
 | IgnorePointerValue                 | Specifies that profiler should not attempt to read unmanaged pointer values |
 | Minimized                          | Specifies whether the target process should be started minimized |
+| PassThru                           | Emits the new `ProfilerSession` from the cmdlet. Cannot specify in conjunction with `-TraceStart` |
 
 ## Troubleshooting
 
