@@ -317,7 +317,7 @@ C:\> Get-DbgProfilerStackFrame -StringValue "1+1"
 C:\> Get-DbgProfilerStackFrame -StringValue "1+1" -Roots
 ```
 ```powershell
-# Export the virtual tree of all nodes containing the string value "1+1"
+# Export the virtual tree(s) of all nodes containing the string value "1+1"
 # to C:\plus.gz
 C:\> Get-DbgProfilerStackFrame -StringValue "1+1" -Roots | Export-DbgProfilerStackTrace C:\plus
 ```
