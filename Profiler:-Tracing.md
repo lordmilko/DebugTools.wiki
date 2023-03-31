@@ -15,6 +15,7 @@
     * [[Frames|Profiler:-Analysis#frames]]
         * [[Unique|Profiler:-Analysis#unique]]
     * [[Exceptions|Profiler:-Analysis#exceptions]]
+    * [[Import/Export|Profiler:-Analysis#importexport]]
 
 Once a process containing the DebugTools Profiler has been launched, it will constantly report key events (such as module loads and method JITs) to the *profiler controller*. In order to actually capture frame data however you need to run a trace. There are several ways to start a trace.
 
