@@ -15,6 +15,7 @@
     * [[Frames|Profiler:-Analysis#frames]]
         * [[Unique|Profiler:-Analysis#unique]]
     * [[Exceptions|Profiler:-Analysis#exceptions]]
+    * [[Import/Export|Profiler:-Analysis#importexport]]
 
 DebugTools provides a number of cmdlets to analyze the data collected in a profiler trace. These cmdlets break down into the following categories:
 
@@ -279,3 +280,32 @@ Exceptions output can be limited to those that occurred on a specific `-ThreadId
 ```powershell
 C:\> Get-DbgProfilerException *invalidoperation*
 ```
+
+## Import/Export
+
+Traces can be saved to a file for future viewing using the `Export-DbgProfilerStackTrace` cmdlet
+
+```powershell
+C:\> Export-DbgProfilerStackTrace C:\
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        31/03/2023   1:49 PM         658302 StackTrace_42004_devenv_2023-03-31_1349h.gz
+```
+`Export-DbgProfilerStackTrace` will automatically attempt to guess whether the path you've specified refers to a file or a directory. As stack traces can very quickly get quite large, by default `Export-DbgProfilerStackTrace` will GZip the file up as it is written. If you wish to inspect or modify the output file, specify `-Raw` to emit the trace as an XML file instead.
+
+```powershell
+C:\> Export-DbgProfilerStackTrace C:\export -Raw
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        31/03/2023   1:58 PM       10523613 export.xml
+```
+Note that files emitted as raw XML can be over 15x the size of the equivalent GZip file
+
+To import a previously exported stack trace, use the `Import-DbgProfilerStackTrace` cmdlet
+
+```powershell
+C:\> Import-DbgProfilerStackTrace C:\export.xml
+```
+`Import-DbgProfilerStackTrace` will automatically detect whether the specified file is an XML or GZip file. Files must end in either `*.xml` or *.gz` or `Import-DbgProfilerStackTrace` will not be able to read them.
