@@ -47,7 +47,7 @@ To terminate a profiler session, use the `Stop-DbgProfiler` cmdlet
 ```powershell
 C:\> Stop-DbgProfiler
 ```
-Like other profile cmdlets, the `Stop-DbgProfiler` cmdlet will attempt to guess the profiler session it should target if one is not piped in. Upon terminating the profiler session, the target process will also be terminated if it is still running.
+Like other profile cmdlets, the `Stop-DbgProfiler` cmdlet will attempt to guess the profiler session it should target if one is not piped in. Upon terminating the profiler session, the target process will also be terminated if it is still running. Profiler sessions terminated via `Stop-DbgProfiler` will be removed from the list of profiler sessions known to DebugTools that may implicitly be used in cmdlets when an explicit session is not specified. `Stop-DbgProfiler` will then immediately trigger a garbage collection, in case the terminated session was consuming a large amount of memory. If you wish to use the terminated session with other cmdlets after it has been terminated, ensure you still hold a reference to the session by calling `Get-DbgProfiler` beforehand.
 
 ## Detailed
 
