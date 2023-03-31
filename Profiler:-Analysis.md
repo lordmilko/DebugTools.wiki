@@ -311,8 +311,9 @@ To export a specific stack trace within a larger trace that has been collected, 
 # Get all individual frames that contained the string value "1+1"
 C:\> Get-DbgProfilerStackFrame -StringValue "1+1"
 
-# Get the root frame of a virtual tree that descends down to all nodes containing
-# the string value "1+1
+# Get the root frame(s) of a virtual tree that descends down to all nodes containing
+# the string value "1+1". Multiple trees may be emitted when matches occurred across
+# multiple threads
 C:\> Get-DbgProfilerStackFrame -StringValue "1+1" -Roots
 ```
 ```powershell
