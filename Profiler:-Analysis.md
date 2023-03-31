@@ -285,6 +285,8 @@ C:\> Get-DbgProfilerException *invalidoperation*
 
 Traces can be saved to a file for future viewing using the `Export-DbgProfilerStackTrace` cmdlet
 
+**Note: DebugTools does not currently support exporting exception details, only frame/method details**
+
 ```powershell
 C:\> Export-DbgProfilerStackTrace C:\
 
