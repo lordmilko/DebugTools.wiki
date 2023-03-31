@@ -327,6 +327,6 @@ To import a previously exported stack trace, use the `Import-DbgProfilerStackTra
 ```powershell
 C:\> Import-DbgProfilerStackTrace C:\export.xml
 ```
-`Import-DbgProfilerStackTrace` will automatically detect whether the specified file is an XML or GZip file. Files must end in either `*.xml` or *.gz` or `Import-DbgProfilerStackTrace` will not be able to read them.
+`Import-DbgProfilerStackTrace` will automatically detect whether the specified file is an XML or GZip file. Files must end in either `*.xml` or `*.gz` or `Import-DbgProfilerStackTrace` will not be able to read them.
 
 Imported stack traces will generate a pseudo `ProfilerSession` that is stored in the current session state, similar to profiler sessions normally created via `Start-DbgProfiler`. You can then perform analytics by executing all normal cmdlets that operate on sessions/frames as described in this article.
