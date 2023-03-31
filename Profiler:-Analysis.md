@@ -93,7 +93,7 @@ GetChildItemCommand.get_Include                       Microsoft.PowerShell.Comma
 GetChildItemCommand.get_Exclude                       Microsoft.PowerShell.Commands.GetChildItemCommand.get_Exclude
 ...
 ```
-To get a more visual feel for a stack trace, the `Show-DbgProfilerStackTrace` can be used. `Show-DbgProfilerStackTrace` supports all of the same parameters that `Get-DbgProfilerStackFrame` supports.
+To get a more visual feel for a stack trace, the `Show-DbgProfilerStackTrace` can be used. `Show-DbgProfilerStackTrace` supports all of the same filtering parameters that `Get-DbgProfilerStackFrame` supports.
 
 Filter cmdlets provide many parameters which can be used to drill down to just the stacks containing frames you are interested in. Except where noted, all parameters listed allow specifying an array of potential values to match against. All frames supported by a given cmdlet can be shown within PowerShell itself by doing `Get-Help <cmdlet>`
 
@@ -304,6 +304,22 @@ Mode                 LastWriteTime         Length Name
 -a----        31/03/2023   1:58 PM       10523613 export.xml
 ```
 Note that files emitted as raw XML can be over 15x the size of the equivalent GZip file
+
+To export a specific stack trace within a larger trace that has been collected, the `Get-DbgProfilerStackFrame` cmdlet can be used. By default, `Get-DbgProfilerStackFrame` will emit all frames that match the specified filters. This is in contrast to `Show-DbgProfilerStackTrace` which performs the same filtering but then constructs a virtual tree containing just the frames that will need to be displayed. `Get-DbgProfilerStackFrame` can be used to gain access to these virtual trees via the use of the `-Roots` parameter
+
+```powershell
+# Get all individual frames that contained the string value "1+1"
+C:\> Get-DbgProfilerStackFrame -StringValue "1+1"
+
+# Get the root frame of a virtual tree that descends down to all nodes containing
+# the string value "1+1
+C:\> Get-DbgProfilerStackFrame -StringValue "1+1" -Roots
+```
+```powershell
+# Export the virtual tree of all nodes containing the string value "1+1"
+# to C:\plus.gz
+C:\> Get-DbgProfilerStackFrame -StringValue "1+1" -Roots | Export-DbgProfilerStackTrace C:\plus
+```
 
 To import a previously exported stack trace, use the `Import-DbgProfilerStackTrace` cmdlet
 
