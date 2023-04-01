@@ -173,6 +173,8 @@ Value parameters are treated as a logical `OR`. As soon as DebugTools matches an
 | ---------------------- | ----------- |
 | `-ExcludeNamespace`       | Omit the namespace on all methods/types emitted. This parameter is a switch (`-ExcludeNamespace`) |
 | `-IncludeSequence`        | Include the unique method sequence on all methods emitted. This parameter is a switch. |
+| `-IncludeModule`          | Include the module name on all methods emitted. This parameter is a switch. |
+| `Simple`                  | Shorthand for specifying `-Unique` and `-ExcludeNamespace` |
 | `-Depth`                  | Specifies how many frames deep the cmdlet should display frames when invoked with no filters. When filters are specified, the entirety of the stack trace will always be shown |
 | `-Unlimited`              | When no filters have been specified, specifies that `-Depth` should be ignored and all frames should displayed. Note that when displaying very very large stack traces, emitting extreme amounts of fancily formatted text to the PowerShell console can cause it to glitch out. This parameter is a switch |
 
