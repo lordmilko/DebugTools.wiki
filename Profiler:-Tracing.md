@@ -37,7 +37,7 @@ A trace can also be started after the process has initialized using the `Trace-D
 C:\> Trace-DbgProfilerStack
 ```
 
-By default, DebugTools will use ETW for achieving high performance communication between the profiler controller and the target process. Due to the asynchronous nature of ETW however, when too many events are being generated this may lead to events being dropped (and an exception being thrown by DebugTools). For more information, and how to potentially workaround such issues, please see [[Troubleshooting|Profiler:-Session#unexpected-sequence-number]]
+By default, DebugTools will use ETW for achieving high performance communication between the profiler controller and the target process. Due to the asynchronous nature of ETW however, when too many events are being generated this may lead to events being dropped (and an exception being thrown by DebugTools). For more information, and how to potentially workaround such issues, please see [[Troubleshooting|Profiler:-Session#unexpected-sequence-number]].
 
 ## Watch Trace
 
