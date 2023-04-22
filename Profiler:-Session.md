@@ -192,3 +192,13 @@ To check the status of the DebugTools Profiler in a target process
 3. Profiler events will be logged under source `.NET Runtime` with Event ID 1022. Events will specify whether the profiler was successfully loaded, whether the profiler rejected the load attempt (because a Target Process was specified), or whether some other type of error occurred.
 
 When `Start-DbgProfiler` launches the target process, by default it will attempt to establish a connection via a named pipe between itself and the target process. If this fails, DebugTools will automatically attempt to determine what went wrong, including inspecting Event Viewer for the aforementioned event. If your antivirus blocks .NET from attempting to load the DebugTools profiler, you may not get an event logged in Event Viewer, however a debug message will be printed by .NET which is visible when launching the process under a debugger such as WinDbg (specify `-WinDbg` to automatically do this).
+
+### Unexpected Sequence Number
+
+The DebugTools Profiler relies on being able to accurately capture a shadow stack of all frames as they execute in the target process. In the event there is an error in DebugTools' bookkeeping, or a frame is lost, this will completely throw off all future events that are logged. To protect against this, DebugTools assigns a unique per-thread sequence number to each frame. If the profiler detects its shadow stack has become corrupted, the `HRESULT` `PROFILER_E_UNKNOWN_FRAME` will be emitted to the profiler controller, which will cause tracing to immediately terminate.
+
+As DebugTools uses ETW to receive events from the profiler, when a large amount of events are being logged it is possible that events may sometimes be dropped. This is due to the fact that ETW is asynchronous; it does not wait for events to be read, favoring performance over reliability. In the event you are experiencing issues with frame events potentially being dropped (causing traces to throw exceptions about sequence number mismatches) you can consider using *synchronous* logging, wherein events will be communicated from the profiler to the profiler controller one at a time. This can be done by specifying the `-Synchronous` parameter to `Start-DbgProfiler`
+
+```powershell
+Start-DbgProfiler -Synchronous
+```
