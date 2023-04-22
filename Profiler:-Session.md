@@ -134,6 +134,7 @@ The settings of the profiler itself can be configured by the following environme
 | `DEBUGTOOLS_MODULEBLACKLIST` | String | A tab delimited list of modules to blacklist. This list must end in a double tab. e.g. `foo.dll\tbar.dll\t\t` |
 | `DEBUGTOOLS_MODULEWHITELIST` | String | A tab delimited list of modules to whitelist. This list must end in a double tab. e.g. `foo.dll\tbar.dll\t\t` |
 | `DEBUGTOOLS_IGNORE_DEFAULT_BLACKLIST` | `1` | Specifies that the default module blacklist embedded in the profiler should be ignored |
+| `DEBUGTOOLS_SYNCHRONOUS_TRANSFERS` | `1` | Specifies that DebugTools should use its own mechanism for reading events from the profiler, rather than using ETW. This will guarantee no events are dropped, at the cost of performance |
 | `DEBUGTOOLS_IGNORE_POINTERVALUE` | `1` | Specifies that profiler should not attempt to read unmanaged pointer values |
 
 The following demonstrates how environment variables can be configured to manually load the DebugTools Profiler into a process that is started from an existing PowerShell prompt
@@ -169,6 +170,7 @@ The following table lists the configuration parameters that are available when i
 | Dbg                                | For development purposes only. Indicates that the Visual Studio instance that is debugging DebugTools should attach to the target process as well. If you are not debugging DebugTools in Visual Studio, this parameter should not be used. |
 | WinDbg                             | For development purposes only. Launches the target process under WinDbg. Attempts to automatically detect whether to use WinDbg x86 or x64 |
 | IgnoreDefaultBlacklist             | Instructs the profiler to ignore the default module blacklist. |
+| Synchronous                        | Specifies that DebugTools should use its own mechanism for reading events from the profiler, rather than using ETW (which writes events asynchronously). This will guarantee no events are dropped, at the cost of performance |
 | ModuleWhitelist                    | Specifies the module patterns to *not* blacklist amongst the amongst the module patterns you have specified *to* blacklist. |
 | ModuleBlacklist                    | Specifies the module patterns to blacklist, excluding all methods within these modules from profiling. |
 | DisablePipe                        | For development purposes only. Instructs DebugTools to not attempt to establish a named pipe connection to the target process. |
@@ -179,6 +181,8 @@ The following table lists the configuration parameters that are available when i
 
 ## Troubleshooting
 
+### Profiler Not Being Loaded
+
 When the .NET runtime attempts to load a profiler, an event will be logged under Event Viewer.
 
 To check the status of the DebugTools Profiler in a target process
@@ -186,3 +190,5 @@ To check the status of the DebugTools Profiler in a target process
 1. Run `eventvwr.msc`
 2. Navigate to the *Application* event log
 3. Profiler events will be logged under source `.NET Runtime` with Event ID 1022. Events will specify whether the profiler was successfully loaded, whether the profiler rejected the load attempt (because a Target Process was specified), or whether some other type of error occurred.
+
+When `Start-DbgProfiler` launches the target process, by default it will attempt to establish a connection via a named pipe between itself and the target process. If this fails, DebugTools will automatically attempt to determine what went wrong, including inspecting Event Viewer for the aforementioned event. If your antivirus blocks .NET from attempting to load the DebugTools profiler, you may not get an event logged in Event Viewer, however a debug message will be printed by .NET which is visible when launching the process under a debugger such as WinDbg (specify `-WinDbg` to automatically do this).
