@@ -144,7 +144,6 @@ $env:COR_PROFILER="{9FA9EA80-BE5D-419E-A667-15A672CBD280}"
 $env:COR_PROFILER_PATH_32="C:\DebugTools\x86\Profiler.x86.dll"
 $env:COR_PROFILER_PATH_64="C:\DebugTools\x64\Profiler.x64.dll"
 $env:DEBUGTOOLS_TRACESTART="1"
-$env:DEBUGTOOLS_SYNCHRONOUS_TRANSFERS="0"
 
 Start-Process powershell
 ```
