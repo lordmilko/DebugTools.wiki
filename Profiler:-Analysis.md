@@ -234,7 +234,7 @@ If any additional parameters are specified, DebugTools will search for all frame
 Show-DbgProfilerStackTrace -Unique *childitem*
 ```
 
-Wwhen determining uniqueness, the uniqueness engine will prefer the parents of any matches frames over standalone frames to ensure a given frame is not listed twice. For example, consider the following scenario filtering for unique methods that are like `*movenext*`
+When determining uniqueness, the uniqueness engine will prefer the parents of any matches frames over standalone frames to ensure a given frame is not listed twice. For example, consider the following scenario filtering for unique methods that are like `*movenext*`
 
 ```powershell
 30600
