@@ -39,7 +39,7 @@ to auto-complete `Show-DbgProfilerStackTrace`
 
 ## Methods
 
-Once a target process has been launched containing the DebugTools Profiler, regardless of whether or not you are actively recording frame transitions, all methods JITted will be reported back to the *profiler controller* process. All frames currently known to the *profiler controller* can be listed using the `Get-DbgProfilerMethod`
+Once a target process has been launched containing the DebugTools Profiler, regardless of whether or not you are actively recording frame transitions, all methods JITted will be reported back to the *profiler controller* process. All frames currently known to the *profiler controller* can be listed using the `Get-DbgProfilerMethod` cmdlet
 
 ```powershell
 C:\> Get-DbgProfilerMethod
